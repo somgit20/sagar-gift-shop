@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Gift Shop - Panki, Kanpur | Perfect Gifts</title>
+    <meta name="description" content="Sagar Gift Shop, B Block Panki, Kanpur. Birthday, Anniversary, Toys, Watches, Home Decor & Customized Gifts. WhatsApp: +91-9335981871">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Brown + White Theme */
+        :root {
+            --gold: #D4AF37;
+            --white: #fff;
+            --dark-gold: #B8860B;
+            --light-gold: #F0E68C;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+        }
+        .header-contacts { display: flex; gap: 1rem; align-items: center; }
+        .contact-btn { 
+            padding: 8px 16px; 
+            border-radius: 25px; 
+            text-decoration: none; 
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex; 
+            align-items: center; 
+            gap: 0.3rem;
+        }
+        .phone-btn { 
+            background: var(--white); 
+            color: var(--dark-gold); 
+            box-shadow: var(--shadow);
+        }
+        .whatsapp-btn { 
+            background: #25D366; 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+        }
+        .contact-btn:hover { transform: translateY(-2px); }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(212,175,55,0.95), rgba(184,134,11,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f9f9f9" width="1200" height="600"/><circle fill="%23ffeaa7" opacity="0.4" cx="300" cy="200" r="100"/><circle fill="%23fdcb6e" opacity="0.3" cx="900" cy="300" r="80"/><path fill="%23fab1a0" opacity="0.2" d="M200 450 Q400 500 600 450 Q800 420 1000 480"/></svg>');
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+            position: relative;
+        }
+        .hero-content { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+        .hero h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            line-height: 1.2;
+        }
+        .hero-subtitle { 
+            font-size: 1.4rem; 
+            margin-bottom: 2.5rem; 
+            opacity: 0.95;
+        }
+        .cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn { 
+            padding: 18px 35px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        .btn-primary { background: var(--white); color: var(--dark-gold); }
+        .btn-whatsapp { background: #25D366; color: white; box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        
+        /* Products */
+        .products { padding: 100px 0; background: #fafafa; }
+        .section-title { 
+            text-align: center; 
+            font-size: 2.8rem; 
+            color: var(--dark-gold);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2.5rem; 
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .product-image { 
+            width: 140px; 
+            height: 140px; 
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .product-card:hover .product-image img { transform: scale(1.1); }
+        .product-title { 
+            color: var(--dark-gold); 
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            min-height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .product-desc { 
+            color: #666; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        .product-whatsapp { 
+            background: #25D366; 
+            color: white; 
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+        .product-whatsapp:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+        
+        /* Contact */
+        .contact { 
+            padding: 100px 0; 
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--white);
+        }
+        .contact-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 3rem; 
+            align-items: start;
+        }
+        .contact-info h3 { 
+            font-size: 1.8rem; 
+            margin-bottom: 1.5rem; 
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .contact-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem; 
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .map-container { 
+            height: 350px; 
+            border-radius: 25px; 
+            overflow: hidden; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        footer { 
+            background: #2c2c2c; 
+            color: #ccc; 
+            text-align: center; 
+            padding: 3rem 0; 
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .cta-buttons { flex-direction: column; gap: 1rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 1rem; padding-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🎁 Sagar Gift Shop</div>
+            <div class="header-contacts">
+                <a href="tel:+919335981871" class="contact-btn phone-btn" title="Call Now">
+                    📞 +91-9335981871
+                </a>
+                <a href="https://wa.me/919335981871?text=Hi%20Sagar%20Gift%20Shop!%20Need%20gift%20info%20🎁" 
+                   class="contact-btn whatsapp-btn" target="_blank" title="Message on WhatsApp">
+                    💬 WhatsApp
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🎉 Sagar Gift Shop</h1>
+            <p class="hero-subtitle">B Block, Panki, Kanpur | Perfect Gifts for Every Celebration</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/919335981871?text=Hi!%20I%20want%20to%20order%20from%20Sagar%20Gift%20Shop%20in%20Panki%20Kanpur%20🎁" 
+                   class="btn btn-whatsapp" target="_blank">
+                    💬 Order on WhatsApp
+                </a>
+                <a href="#products" class="btn btn-primary">
+                    🛒 Explore Gifts
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products (9 Products with Images + Emojis) -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">✨ Our Gift Collection</h2>
+            <div class="product-grid">
+                <!-- 1. Birthday Gift -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608248597781-5e241de8e8f6?w=300&h=300&fit=crop&crop=center" alt="Birthday Gifts">
+                    </div>
+                    <h3 class="product-title">🎂🎉 Birthday Gift</h3>
+                    <p class="product-desc">Premium cakes, hampers, balloons & celebration surprises</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Tell%20me%20about%20Birthday%20Gifts%20🎂" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 2. Anniversary Gift -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1571969214521-2de98b9b806e?w=300&h=300&fit=crop&crop=center" alt="Anniversary Gifts">
+                    </div>
+                    <h3 class="product-title">💝💕 Anniversary Gift</h3>
+                    <p class="product-desc">Romantic combos, flowers, chocolates & personalized gifts</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Tell%20me%20about%20Anniversary%20Gifts%20💝" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 3. Retirement Gift -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&h=300&fit=crop&crop=center" alt="Retirement Gifts">
+                    </div>
+                    <h3 class="product-title">🎓👨‍🎓 Retirement Gift</h3>
+                    <p class="product-desc">Memorable farewell gifts, plaques & appreciation tokens</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Tell%20me%20about%20Retirement%20Gifts%20🎓" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 4. Toys 0-10 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587654780321-77b3423e303c?w=300&h=300&fit=crop&crop=center" alt="Kids Toys 0-10">
+                    </div>
+                    <h3 class="product-title">🧸👶 Toys (0-10 Years)</h3>
+                    <p class="product-desc">Safe educational toys, blocks, dolls for toddlers & kids</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Toys%20for%20kids%200-10%20years%20🧸" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 5. Toys 10+ -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1575933169797-92d2b4a0f0ec?w=300&h=300&fit=crop&crop=center" alt="Kids Toys 10+">
+                    </div>
+                    <h3 class="product-title">🎮🧒 Toys (10+ Years)</h3>
+                    <p class="product-desc">Puzzles, science kits, hobby toys for older kids</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Toys%20for%20kids%2010%2B%20years%20🎮" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 6. Wall Clock -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1524592094714-0f0654ed3ce4?w=300&h=300&fit=crop&crop=center" alt="Wall Clocks">
+                    </div>
+                    <h3 class="product-title">🕰️✨ Wall Clock</h3>
+                    <p class="product-desc">Designer wall clocks for modern home & office decor</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Wall%20Clocks%20🕰️" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 7. Wrist Watch -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1524592094710-fcdac6ab949d?w=300&h=300&fit=crop&crop=center" alt="Wrist Watches">
+                    </div>
+                    <h3 class="product-title">⌚💎 Wrist Watch</h3>
+                    <p class="product-desc">Stylish watches for boys & girls - trendy collection</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Wrist%20Watches%20for%20boys%20girls%20⌚" class="product-whatsapp" target="_blank">Order Now 💬</a>
+                </div>
+
+                <!-- 8. Customized Gift -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608043152266-119265fdaf18?w=300&h=300&fit=crop&crop=center" alt="Customized Gifts">
+                    </div>
+                    <h3 class="product-title">🎨✨ Customized Gift</h3>
+                    <p class="product-desc">Personalized mugs, frames, cushions with photos/names</p>
+                    <a href="https://wa.me/919335981871?text=Hi!%20Customized%20Gifts%20🎨" class="product-whatsapp" target="_blank">Order Now
